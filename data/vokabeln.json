@@ -398,6 +398,129 @@
         { "de": "der Kanal", "fr": "la chaîne", "hint": "féminin" },
         { "de": "hier: über", "fr": "sur" }
       ]
+    },
+    {
+      "id": 7002,
+      "grade": 7,
+      "language": "en",
+      "name": "Unit 2 – Introduction: Find your place",
+      "vokabeln": [
+        { "de": "würde / würdest / würden / würdet", "fr": "would" },
+        { "de": "Persönlichkeit", "fr": "personality" },
+        { "de": "anderer Meinung sein; nicht einverstanden sein", "fr": "to disagree" },
+        { "de": "Kompromisse eingehen", "fr": "to compromise" },
+        { "de": "schlau; klug; intelligent", "fr": "smart" },
+        { "de": "Logik", "fr": "logic" },
+        { "de": "das Selbst", "fr": "self; selves (Plural)" },
+        { "de": "Körper", "fr": "body" },
+        { "de": "Redensart; Sprichwort", "fr": "saying" },
+        { "de": "beurteilen; bewerten", "fr": "to judge" },
+        { "de": "Cover; Titelblatt", "fr": "cover" },
+        { "de": "Training; Übung", "fr": "practice" },
+        { "de": "Es ist egal.", "fr": "It doesn't matter." },
+        { "de": "Sendung, bei der sich das Publikum telefonisch beteiligen kann", "fr": "call-in" },
+        { "de": "Fantasie; Vorstellungskraft", "fr": "imagination" },
+        { "de": "konkurrieren (mit); sich messen (mit); in Wettbewerb treten (mit)", "fr": "to compete (with)" },
+        { "de": "einfallsreich; fantasievoll", "fr": "imaginative" },
+        { "de": "Thema", "fr": "subject" },
+        { "de": "Zweifel", "fr": "doubt" },
+        { "de": "etwas über jemanden/etwas erfahren", "fr": "to learn about" }
+      ]
+    },
+    {
+      "id": 7003,
+      "grade": 7,
+      "language": "en",
+      "name": "Unit 2 – Station 1: Success",
+      "vokabeln": [
+        { "de": "Millionär/-in", "fr": "millionaire" },
+        { "de": "reich", "fr": "rich" },
+        { "de": "Erfolg", "fr": "success" },
+        { "de": "völlig gestresst sein", "fr": "to be stressed out" },
+        { "de": "Hauptrolle", "fr": "lead part" },
+        { "de": "Tanz; Tanzveranstaltung", "fr": "dance" },
+        { "de": "Backgroundtänzer/-in", "fr": "backing dancer" },
+        { "de": "abbrechen", "fr": "to drop out (of)" },
+        { "de": "Note", "fr": "mark" },
+        { "de": "entspannt; locker", "fr": "laid-back" },
+        { "de": "Modeln", "fr": "modelling" },
+        { "de": "sich verlassen (auf); vertrauen (auf)", "fr": "to rely (on)" },
+        { "de": "Aussehen", "fr": "looks (Plural)" },
+        { "de": "studieren; lernen", "fr": "to study" },
+        { "de": "Beruf; Laufbahn; Karriere", "fr": "career" },
+        { "de": "Informatik; Informationstechnik", "fr": "IT (Information Technology)" },
+        { "de": "Geschäft; Business", "fr": "business" },
+        { "de": "Milliarde", "fr": "billion" },
+        { "de": "Alter", "fr": "age" },
+        { "de": "Gesellschaft; Firma; Unternehmen", "fr": "company" },
+        { "de": "Erfolg haben (in/bei/mit)", "fr": "to succeed (in)" },
+        { "de": "sparen; retten", "fr": "to save", "hint": "Zeit/Geld sparen; ein Leben retten" },
+        { "de": "an Jays Stelle", "fr": "in Jay's shoes" },
+        { "de": "aufgeben", "fr": "to give up" },
+        { "de": "erfolgreich", "fr": "successful" },
+        { "de": "Vorsprechen; Vorsingen; Vortanzen", "fr": "audition" },
+        { "de": "leistungsorientiert; konkurrierend", "fr": "competitive" }
+      ]
+    },
+    {
+      "id": 7004,
+      "grade": 7,
+      "language": "en",
+      "name": "Unit 2 – Station 2: Push yourself",
+      "vokabeln": [
+        { "de": "sich alles abverlangen; sich Mühe geben", "fr": "to push oneself" },
+        { "de": "unordentlich", "fr": "messy" }
+      ]
+    },
+    {
+      "id": 7005,
+      "grade": 7,
+      "language": "en",
+      "name": "Unit 2 – Reflexive pronouns",
+      "vokabeln": [
+        { "de": "sich (ver)ändern", "fr": "to change" },
+        { "de": "sich entscheiden", "fr": "to decide" },
+        { "de": "sich fühlen", "fr": "to feel" },
+        { "de": "sich verstecken", "fr": "to hide" },
+        { "de": "sich beeilen", "fr": "to hurry" },
+        { "de": "sich vorstellen", "fr": "to imagine" },
+        { "de": "sich freuen auf", "fr": "to look forward to" },
+        { "de": "sich treffen", "fr": "to meet" },
+        { "de": "sich bewegen", "fr": "to move" },
+        { "de": "sich entspannen", "fr": "to relax" },
+        { "de": "sich erinnern", "fr": "to remember" },
+        { "de": "sich hinsetzen", "fr": "to sit down" },
+        { "de": "sich Sorgen machen", "fr": "to worry" }
+      ]
+    },
+    {
+      "id": 7006,
+      "grade": 7,
+      "language": "en",
+      "name": "Unit 2 – How to compromise",
+      "vokabeln": [
+        { "de": "Was denkst du über …?", "fr": "What do you think about …?" },
+        { "de": "Was hältst du von …?", "fr": "How do you feel about …?" },
+        { "de": "Wie ist deine Meinung zu …?", "fr": "What's your opinion about …?" },
+        { "de": "Ich glaube/denke …", "fr": "I think …" },
+        { "de": "Meiner Meinung nach …", "fr": "In my opinion …" },
+        { "de": "Warum machen wir nicht …?", "fr": "Why don't we …?" },
+        { "de": "Wenn wir es so machen würden, dann könnten wir …", "fr": "If we did it this way, we could …" },
+        { "de": "Ich habe eine Idee. Können wir …?", "fr": "I've got an idea. Can we …?" },
+        { "de": "Es wäre besser, wenn wir …", "fr": "It would be better to …" },
+        { "de": "Ja, das sollten wir tun.", "fr": "Yes, we should do that." },
+        { "de": "Nein, es macht mir nichts aus, das zu tun.", "fr": "No, I don't mind doing that." },
+        { "de": "Ich stimme dir zu.", "fr": "I agree with you." },
+        { "de": "Ja, du hast recht.", "fr": "Yes, you're right." },
+        { "de": "Ich halte das für keine gute Idee.", "fr": "I don't think that's a good idea." },
+        { "de": "Da hast du recht, aber …", "fr": "You've got a point, but …" },
+        { "de": "Ich glaube nicht, dass wir das machen können.", "fr": "I don't think we can do that." },
+        { "de": "Da bin ich anderer Meinung.", "fr": "I disagree." },
+        { "de": "Ich glaube, du liegst hier falsch.", "fr": "I think you're wrong here." },
+        { "de": "Ich glaube nicht, dass du recht hast.", "fr": "I don't think you're right." },
+        { "de": "Können wir uns in der Mitte treffen?", "fr": "Can we meet halfway?" },
+        { "de": "Der Kompromiss (zwischen den beiden Vorschlägen) lautet …", "fr": "The compromise (between the two suggestions) is …" }
+      ]
     }
   ]
 }

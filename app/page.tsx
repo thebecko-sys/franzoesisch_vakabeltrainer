@@ -7,13 +7,29 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import vokabelDaten from "@/data/vokabeln.json";
 
-type Direction = "de-fr" | "fr-de";
+type Direction = "de-target" | "target-de";
 type Mode = "choice" | "think";
-type Card = { de: string; fr: string; hint?: string };
-type Lesson = { id: number; grade: number; name: string; vokabeln: Card[] };
+type Language = "en" | "fr";
+type SourceCard = { de: string; fr: string; hint?: string };
+type SourceLesson = { id: number; grade: number; name: string; language?: Language; vokabeln: SourceCard[] };
+type Card = SourceCard & { language: Language };
+type Lesson = Omit<SourceLesson, "language" | "vokabeln"> & { language: Language; vokabeln: Card[] };
 
-const lessons = vokabelDaten.lektionen as Lesson[];
+const languageMeta: Record<Language, { label: string; short: string; locale: string }> = {
+  en: { label: "Englisch", short: "EN", locale: "en-GB" },
+  fr: { label: "Französisch", short: "FR", locale: "fr-FR" },
+};
+
+const lessons = (vokabelDaten.lektionen as SourceLesson[]).map((lesson): Lesson => {
+  const language = lesson.language ?? "fr";
+  return { ...lesson, language, vokabeln: lesson.vokabeln.map((card) => ({ ...card, language })) };
+});
 const allLessonIds = lessons.map((lesson) => lesson.id);
+const lessonGroups = (["en", "fr"] as Language[]).flatMap((language) =>
+  [...new Set(lessons.filter((lesson) => lesson.language === language).map((lesson) => lesson.grade))]
+    .sort((a, b) => b - a)
+    .map((grade) => ({ language, grade }))
+);
 const grades = [...new Set(lessons.map((lesson) => lesson.grade))].sort((a, b) => b - a);
 const highestGrade = grades[0];
 const highestLesson = lessons.filter((lesson) => lesson.grade === highestGrade).at(-1);
@@ -21,7 +37,7 @@ const defaultLessonIds = highestLesson ? [highestLesson.id] : [];
 const shuffle = <T,>(items: T[]) => [...items].sort(() => Math.random() - 0.5);
 
 export default function Home() {
-  const [direction, setDirection] = useState<Direction>("de-fr");
+  const [direction, setDirection] = useState<Direction>("de-target");
   const [mode, setMode] = useState<Mode>("think");
   const [selectedLessons, setSelectedLessons] = useState<number[]>(defaultLessonIds);
   const cards = useMemo(
@@ -37,16 +53,16 @@ export default function Home() {
 
   const cardIndex = (order[position % Math.max(order.length, 1)] ?? 0) % Math.max(cards.length, 1);
   const card = cards[cardIndex] ?? lessons[0].vokabeln[0];
-  const prompt = direction === "de-fr" ? card.de : card.fr;
-  const answer = direction === "de-fr" ? card.fr : card.de;
+  const prompt = direction === "de-target" ? card.de : card.fr;
+  const answer = direction === "de-target" ? card.fr : card.de;
   const options = useMemo(() => {
-    const field = direction === "de-fr" ? "fr" : "de";
-    const distractors = [...new Set(cards.map((c) => c[field]).filter((value) => value !== answer))];
+    const field = direction === "de-target" ? "fr" : "de";
+    const distractors = [...new Set(cards.filter((c) => c.language === card.language).map((c) => c[field]).filter((value) => value !== answer))];
     return shuffle([answer, ...shuffle(distractors).slice(0, 3)]);
-  }, [answer, direction, cards]);
+  }, [answer, card.language, direction, cards]);
 
   useEffect(() => {
-    const stored = localStorage.getItem("franzoesisch-fortschritt");
+    const stored = localStorage.getItem("vokabeltrainer-fortschritt") ?? localStorage.getItem("franzoesisch-fortschritt");
     if (stored) {
       const data = JSON.parse(stored);
       setCorrect(data.correct ?? 0);
@@ -54,7 +70,7 @@ export default function Home() {
     }
   }, []);
   useEffect(() => {
-    localStorage.setItem("franzoesisch-fortschritt", JSON.stringify({ correct, wrong }));
+    localStorage.setItem("vokabeltrainer-fortschritt", JSON.stringify({ correct, wrong }));
   }, [correct, wrong]);
   useEffect(() => {
     setOrder(shuffle(cards.map((_, i) => i)));
@@ -87,8 +103,8 @@ export default function Home() {
       return [...current, id].sort((a, b) => a - b);
     });
   }
-  function toggleGrade(grade: number) {
-    const gradeLessonIds = lessons.filter((lesson) => lesson.grade === grade).map((lesson) => lesson.id);
+  function toggleGroup(language: Language, grade: number) {
+    const gradeLessonIds = lessons.filter((lesson) => lesson.language === language && lesson.grade === grade).map((lesson) => lesson.id);
     setSelectedLessons((current) => {
       const completeGradeSelected = gradeLessonIds.every((id) => current.includes(id));
       return completeGradeSelected
@@ -111,8 +127,8 @@ export default function Home() {
     setOrder(shuffle(cards.map((_, i) => i)));
   }
   function speak() {
-    const utterance = new SpeechSynthesisUtterance(direction === "fr-de" ? prompt : answer);
-    utterance.lang = "fr-FR";
+    const utterance = new SpeechSynthesisUtterance(direction === "target-de" ? prompt : answer);
+    utterance.lang = languageMeta[card.language].locale;
     speechSynthesis.speak(utterance);
   }
 
@@ -130,13 +146,13 @@ export default function Home() {
       <div className="mx-auto min-h-[100dvh] max-w-lg px-3 pb-6 pt-3 sm:px-4 sm:pt-5">
         <Tabs defaultValue="learn">
           <div className="mb-3 flex h-1.5 overflow-hidden rounded-full shadow-sm" aria-hidden="true">
-            <span className="flex-1 bg-[#3f6fc4]" /><span className="flex-1 bg-white" /><span className="flex-1 bg-[#ea5b59]" />
+            <span className="flex-1 bg-[#3f6fc4]" /><span className="flex-1 bg-[#f7f4ed]" /><span className="flex-1 bg-[#d9a51f]" /><span className="flex-1 bg-[#ea5b59]" />
           </div>
           <header className="mb-3 flex items-center gap-2">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <h1 className="truncate text-lg font-black tracking-[-.03em] sm:text-xl">Bonjour, les mots!</h1>
-                <span className="shrink-0 rounded-full bg-[#e7efff] px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#315796]">Klasse 5–7</span>
+                <h1 className="truncate text-lg font-black tracking-[-.03em] sm:text-xl">Vokabeltrainer</h1>
+                <span className="shrink-0 rounded-full bg-[#e7efff] px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-[#315796]">EN & FR</span>
               </div>
             </div>
             <button onClick={reset} aria-label="Fortschritt zurücksetzen" className="rounded-full border border-[#d8d5cc] bg-white p-2 text-[#526057] shadow-sm active:scale-95"><RotateCcw className="size-4" /></button>
@@ -160,8 +176,8 @@ export default function Home() {
 
             <section className="mb-3 grid grid-cols-2 gap-2">
               <div className="grid grid-cols-2 rounded-xl bg-[#e8e4da] p-1">
-                <button onClick={() => { setDirection("de-fr"); setSelected(null); setRevealed(false); }} className={`rounded-lg px-2 py-1.5 text-[11px] font-black transition ${direction === "de-fr" ? "bg-white text-[#315796] shadow-sm" : "text-[#667068]"}`}>DE → FR</button>
-                <button onClick={() => { setDirection("fr-de"); setSelected(null); setRevealed(false); }} className={`rounded-lg px-2 py-1.5 text-[11px] font-black transition ${direction === "fr-de" ? "bg-white text-[#315796] shadow-sm" : "text-[#667068]"}`}>FR → DE</button>
+                <button onClick={() => { setDirection("de-target"); setSelected(null); setRevealed(false); }} className={`rounded-lg px-2 py-1.5 text-[11px] font-black transition ${direction === "de-target" ? "bg-white text-[#315796] shadow-sm" : "text-[#667068]"}`}>DE → {languageMeta[card.language].short}</button>
+                <button onClick={() => { setDirection("target-de"); setSelected(null); setRevealed(false); }} className={`rounded-lg px-2 py-1.5 text-[11px] font-black transition ${direction === "target-de" ? "bg-white text-[#315796] shadow-sm" : "text-[#667068]"}`}>{languageMeta[card.language].short} → DE</button>
               </div>
               <div className="grid grid-cols-2 rounded-xl bg-[#e8e4da] p-1">
                 <button onClick={() => { setMode("choice"); setSelected(null); setRevealed(false); }} className={`rounded-lg px-2 py-1.5 text-[11px] font-black transition ${mode === "choice" ? "bg-white text-[#315796] shadow-sm" : "text-[#667068]"}`}>Auswahl</button>
@@ -181,13 +197,13 @@ export default function Home() {
               <div className="absolute bottom-0 left-0 h-16 w-16 rounded-tr-full bg-[#e7efff]/70" />
               <div className="relative mb-4 flex items-center justify-between">
                 <span className="rounded-full bg-[#f7f4ed] px-2.5 py-1 text-[11px] font-bold text-[#737970]">Karte {position + 1} / {cards.length}</span>
-                {(direction === "fr-de" || revealed || selected === answer) && <button onClick={speak} aria-label="Französische Aussprache anhören" className="rounded-full bg-[#315d43] p-2 text-white active:scale-95"><Volume2 className="size-4" /></button>}
+                {(direction === "target-de" || revealed || selected === answer) && <button onClick={speak} aria-label={`${languageMeta[card.language].label}e Aussprache anhören`} className="rounded-full bg-[#315d43] p-2 text-white active:scale-95"><Volume2 className="size-4" /></button>}
               </div>
 
               <div className="relative mb-5 min-h-20 text-center">
-                <p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#9a6b3a]">Wie heißt das auf {direction === "de-fr" ? "Französisch" : "Deutsch"}?</p>
+                <p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#9a6b3a]">Wie heißt das auf {direction === "de-target" ? languageMeta[card.language].label : "Deutsch"}?</p>
                 <h2 className="text-2xl font-black tracking-tight sm:text-3xl">{prompt}</h2>
-                {card.hint && direction === "de-fr" && <p className="mt-2 text-xs italic text-[#7c817c]">Hinweis: {card.hint}</p>}
+                {card.hint && direction === "de-target" && <p className="mt-2 text-xs italic text-[#7c817c]">Hinweis: {card.hint}</p>}
               </div>
 
               {mode === "choice" ? (
@@ -224,16 +240,16 @@ export default function Home() {
                 <button onClick={toggleAllLessons} aria-pressed={allSelected} className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold transition ${allSelected ? "border-[#315d43] bg-[#dce9df] text-[#315d43]" : "border-[#d8d5cc] bg-white text-[#667068]"}`}>Alle</button>
               </div>
               <div className="grid gap-4">
-                {grades.map((grade) => {
-                  const gradeLessons = lessons.filter((lesson) => lesson.grade === grade);
+                {lessonGroups.map(({ language, grade }) => {
+                  const gradeLessons = lessons.filter((lesson) => lesson.language === language && lesson.grade === grade);
                   const selectedInGrade = gradeLessons.filter((lesson) => selectedLessons.includes(lesson.id)).length;
                   const completeGradeSelected = selectedInGrade === gradeLessons.length;
                   return (
-                    <section key={grade} aria-labelledby={`grade-${grade}`}>
-                      <button onClick={() => toggleGrade(grade)} aria-pressed={completeGradeSelected} className="mb-2 flex w-full items-center justify-between rounded-xl bg-[#eaf0fc] px-3 py-2 text-left text-[#315796] transition active:scale-[.99]">
+                    <section key={`${language}-${grade}`} aria-labelledby={`grade-${language}-${grade}`}>
+                      <button onClick={() => toggleGroup(language, grade)} aria-pressed={completeGradeSelected} className="mb-2 flex w-full items-center justify-between rounded-xl bg-[#eaf0fc] px-3 py-2 text-left text-[#315796] transition active:scale-[.99]">
                         <span className="flex items-center gap-2">
                           <span className={`grid size-5 place-items-center rounded-md border text-xs font-black ${completeGradeSelected ? "border-[#315796] bg-[#315796] text-white" : selectedInGrade ? "border-[#6f8bc0] bg-white text-[#315796]" : "border-[#9facc3] bg-white text-transparent"}`}>{completeGradeSelected ? "✓" : selectedInGrade ? "–" : "✓"}</span>
-                          <h3 id={`grade-${grade}`} className="text-sm font-black">{grade}. Klasse</h3>
+                          <h3 id={`grade-${language}-${grade}`} className="text-sm font-black">{languageMeta[language].label} · {grade}. Klasse</h3>
                         </span>
                         <span className="text-[11px] font-bold">{selectedInGrade} / {gradeLessons.length}</span>
                       </button>

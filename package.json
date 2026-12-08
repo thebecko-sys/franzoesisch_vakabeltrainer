@@ -1,5 +1,5 @@
 {
-  "name": "franzoesisch-vokabeltrainer",
+  "name": "vokabeltrainer",
   "version": "0.1.0",
   "private": true,
   "engines": { "node": ">=22" },

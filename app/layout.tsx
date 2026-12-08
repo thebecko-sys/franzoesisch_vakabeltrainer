@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Französisch Vokabeltrainer 5.–7. Klasse",
-  description: "Mobiler Karteikarten-Trainer für Französisch in den Klassen 5 bis 7.",
+  title: "Vokabeltrainer Englisch & Französisch",
+  description: "Mobiler Karteikarten-Trainer für Englisch und Französisch.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

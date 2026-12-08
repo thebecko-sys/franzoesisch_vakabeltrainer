@@ -1,6 +1,6 @@
-# Französisch Vokabeltrainer
+# Vokabeltrainer
 
-Mobiler Vokabeltrainer für Französisch in den Klassen 5 bis 7.
+Mobiler Vokabeltrainer für Englisch und Französisch in den Klassen 5 bis 7.
 
 ## Struktur
 
@@ -13,9 +13,9 @@ Mobiler Vokabeltrainer für Französisch in den Klassen 5 bis 7.
 
 ## Aktueller Lernstoff
 
-Der Trainer enthält einen thematisch am Lehrwerk **À plus!** ausgerichteten Kernwortschatz für die Klassen 5 und 6 sowie **Unité 1 – Volet 1** der Klasse 7.
+Der Trainer enthält einen thematisch am Lehrwerk **À plus!** ausgerichteten französischen Kernwortschatz für die Klassen 5 und 6 sowie **Unité 1 – Volet 1** der Klasse 7. Hinzu kommen englische Vokabeln und Redemittel aus **Unit 2 – Find your place** für Klasse 7.
 
-Die ergänzten Kernwortschätze sind eigenständig zusammengestellt und ersetzen nicht das vollständige Lernvokabular des Schulbuchs.
+Die ergänzten Kernwortschätze ersetzen nicht das vollständige Lernvokabular der Schulbücher.
 
 ## Lokal starten
 
